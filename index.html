@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雲科大熾舞社｜歷屆研習營檢討與籌備檢查清單 (112–114學年度)</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181b23;
+      --surface-hover: #1f232e;
+      --border: #2a2f3d;
+      --text: #e8ecf4;
+      --text-muted: #9aa3b5;
+      --accent: #ff6b35;
+      --accent-soft: rgba(255, 107, 53, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --success: #22c55e;
+      --badge-112: #3b82f6;
+      --badge-113: #a855f7;
+      --badge-114: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1b1518 0%, #141824 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1.5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h1 span.fire {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Meta Table */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .meta-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .meta-card strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Controls Bar */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 17, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+      margin-bottom: 1.5rem;
+    }
+
+    .controls-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #454d63;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Progress Bar */
+    .progress-bar-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1.1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .progress-info {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .progress-info strong {
+      color: var(--text);
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 8px;
+      background: #252a37;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #ff9f43);
+      transition: width 0.25s ease;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+
+    /* Department Sections */
+    .dept-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .dept-section.hidden {
+      display: none;
+    }
+
+    .dept-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .dept-header h2 {
+      font-size: 1.2rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dept-tag {
+      font-size: 0.75rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .sub-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .sub-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-group h3 {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      margin-bottom: 0.6rem;
+      padding-left: 0.6rem;
+      border-left: 3px solid var(--accent);
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      padding: 0.65rem 0.85rem;
+      border-radius: 9px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .check-item:hover {
+      background: var(--surface-hover);
+      border-color: var(--border);
+    }
+
+    .check-item.checked {
+      opacity: 0.55;
+    }
+
+    .check-item.checked .item-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .check-item.hidden-search {
+      display: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.28rem;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .item-content {
+      flex: 1;
+      font-size: 0.92rem;
+    }
+
+    .item-title {
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-right: 0.35rem;
+    }
+
+    .badges {
+      display: inline-flex;
+      gap: 0.3rem;
+      vertical-align: middle;
+      margin-right: 0.35rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.08rem 0.42rem;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .b-112 { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .b-113 { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+    .b-114 { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .b-warn { background: var(--danger-soft); color: #fca5a5; }
+
+    /* Safety Callout Box */
+    .safety-box {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin-top: 0.8rem;
+    }
+
+    .safety-box h4 {
+      color: #fca5a5;
+      font-size: 0.92rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .safety-box ul {
+      padding-left: 1.25rem;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.35rem 1.2rem;
+    }
+
+    @media print {
+      .controls, .reset-btn { display: none; }
+      body { background: #fff; color: #111; }
+      .dept-section, .meta-card, .progress-bar-wrap {
+        background: #fff;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+      }
+      .item-title, .dept-header h2, .sub-group h3 { color: #000; }
+      .item-content { color: #222; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="title-row">
+      <div>
+        <h1><span class="fire">🔥</span> 雲科大熾舞社｜歷屆研習營檢討與籌備檢查清單</h1>
+        <p class="subtitle">彙整 112、113、114 學年度第一學期研習營會議紀錄（依組別與執行階段拆解）</p>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <strong>114 學年度｜1-29 研習營檢討</strong>
+        時間：115/01/29 19:00（活中一樓）<br>
+        主席：蘇湘媄 ｜ 紀錄：陳佩妤（應到 12 人）
+      </div>
+      <div class="meta-card">
+        <strong>113 學年度｜研習營三籌暨檢討</strong>
+        時間：114/01/23 23:00（活動中心）<br>
+        主席：林偉焱 ｜ 紀錄：謝秉勳（應到 8 人）
+      </div>
+      <div class="meta-card">
+        <strong>112 學年度｜0128 研習營檢討</strong>
+        時間：112/01/28 22:00（活動中心）<br>
+        主席：黃佑翔 ｜ 紀錄：魏琪妮（應到 12 人）
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="container controls-inner">
+    <div class="tabs" id="deptTabs">
+      <button class="tab-btn active" data-filter="all">全部組別</button>
+      <button class="tab-btn" data-filter="general">總召／統籌</button>
+      <button class="tab-btn" data-filter="equipment">器材／火安</button>
+      <button class="tab-btn" data-filter="activity">活動／隊輔</button>
+      <button class="tab-btn" data-filter="rpg">研修／RPG</button>
+      <button class="tab-btn" data-filter="logistics">總生／形象／攝影</button>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="搜尋關鍵字（如：去漬油、細流、便當、皮納塔...）" />
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="progress-bar-wrap">
+    <div class="progress-info">
+      籌備檢核進度：<strong id="checkedCount">0</strong> / <strong id="totalCount">0</strong> 項已確認
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <button class="reset-btn" id="resetBtn">清除勾選紀錄</button>
+  </div>
+
+  <!-- 1. 總召／總副召組 -->
+  <section class="dept-section" data-dept="general">
+    <div class="dept-header">
+      <h2>一、總召／總副召組（統籌、跑流、人事與外部協調）</h2>
+      <span class="dept-tag">核心統籌</span>
+    </div>
+
+    <div class="sub-group">
+      <h3>細流與跑流管理（事前）</h3>
+      <ul class="checklist">
+        <li class="check-item">
+          <input type="checkbox" id="c-gen-1" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span><span class="badge b-warn">高頻痛點</span></span>
+            <span class="item-title">細流提早定案並全員確認：</span>
+            <span class="item-text">避免在跑流前 5 分鐘或活動現場才傳新版。三次跑流的<strong>最後一次必須完全定案</strong>，並將最終版上傳工人雲端，確保時間與人選一致。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-gen-2" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">密籌紀律與全員跑流：</span>
+            <span class="item-text">跑流時只要細流寫「全體工人到場」即須全員參與（嚴禁在後方睡覺或聊天）；訂定明確的遲到／無故未到懲罰機制，並精簡密籌冗長時段。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-gen-3" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">資訊同步與表單時程：</span>
+            <span class="item-text">學員報名表單、主視覺與回饋表單（統一以活動組為主，避免雙表單混亂）須提早發佈；更動備取名單或規則時，須同步通知形象、總生與隊輔群。</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sub-group">
+      <h3>人事配置、跨校合作與工人舞</h3>
+      <ul class="checklist">
+        <li class="check-item">
+          <input type="checkbox" id="c-gen-4" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">避免跨組人力重疊：</span>
+            <span class="item-text">隊輔盡量不兼任器材或研修（避免場佈與活動時抽不出身）；隊輔編排採「有經驗老人搭配新生」，女宿至少配置 1 名新生隊輔學習帶隊。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-gen-5" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span></span>
+            <span class="item-title">雲科 × 虎科跨校合作協調：</span>
+            <span class="item-text">虎科支援人員多在密籌才到校練習，排班時可多安排進入器材、研修或遊戲討論，並注意工人舞分組避免「新生搭新生」或練習時間落差。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-gen-6" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">工人舞驗舞與油量規範：</span>
+            <span class="item-text">工人舞分組避免同組塞入過多研修組員（會沒時間練）；無火驗舞約 2 次即可，有火驗舞須提早與幹部討論油量、地點與危險動作（角錐須遠離滅火布）。</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sub-group">
+      <h3>外部場地協調與講師接待</h3>
+      <ul class="checklist">
+        <li class="check-item">
+          <input type="checkbox" id="c-gen-7" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span></span>
+            <span class="item-title">提前協調校內場地使用權：</span>
+            <span class="item-text">協調會時務必與其他系學會（如夜教）或社團確認「設三大草皮」等場地時段，防止營期當天撞場干擾。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-gen-8" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">講師需求確認與授課秩序：</span>
+            <span class="item-text">提前了解講師經歷與上課形式（動態／靜態，影響學員餐食消化），確認飲水與設備需求；<strong>講師授課時工人嚴禁在旁練習或喧嘩</strong>。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-gen-9" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span></span>
+            <span class="item-title">非雲科老人自由上火規範：</span>
+            <span class="item-text">明確規定外校或非營隊人員須等「校內營隊活動結束後」才能使用自備油上火，避免干擾營隊自由上火動線與火安控管。</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. 器材與火安組 -->
+  <section class="dept-section" data-dept="equipment">
+    <div class="dept-header">
+      <h2>二、器材與火安組（安全規範、動線與設備管理）</h2>
+      <span class="dept-tag">安全核心</span>
+    </div>
+
+    <div class="sub-group">
+      <h3>火安與去漬油管理（最高優先級）</h3>
+      <ul class="checklist">
+        <li class="check-item">
+          <input type="checkbox" id="c-eq-1" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-113">113</span><span class="badge b-114">114</span><span class="badge b-warn">安全關鍵</span></span>
+            <span class="item-title">強化新生滅火員訓練與站位配置：</span>
+            <span class="item-text">避免左右兩側同時排兩名新生滅火；滅火員須專注盯場（不可顧著看表演），音控退後留出滅火空間，左側滅火員蹲下或站側邊以免擋住音控視線。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-eq-2" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span><span class="badge b-warn">安全關鍵</span></span>
+            <span class="item-title">去漬油與泡油區安全控管：</span>
+            <span class="item-text">去漬油瓶嚴禁靠近火源；泡油區（如樓梯或晚會區）須提前宣導並確實瀝油、備妥拖把防滑；嚴防學員誤將拖把淋到去漬油。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-eq-3" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">自由上火人流與火具領取／收回動線：</span>
+            <span class="item-text">實跑自由上火完整流程與第一天早上收器材流程；安排專人引導排隊與分流，明確標示各小隊火具放置與歸還區。</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="safety-box">
+        <h4>⚠️ Battle 與上火現場鐵律（112 屆實戰檢討摘錄）</h4>
+        <ul>
+          <li>非棉質衣物<strong>務必打濕</strong>；火具掉落地面小心焰尾，雙腳記得閃開。</li>
+          <li>預熱請退至泡油區後方；燒乾請至「灰色地帶」。</li>
+          <li><strong>嚴禁拿拖把拍火</strong>；有排拖地記得備妥拖把與清潔用油。</li>
+          <li>表演者不可站在滅火員正前方（會遮擋場上安全視線）。</li>
+          <li>丟擲道具前須事先告知；近身爆動作須特別小心。</li>
+          <li>休息時間即刻交接換滅火員，勿拖延下一組；火罐頭在工五跳完即滅。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub-group" style="margin-top: 1.2rem;">
+      <h3>音響、通訊設備與社辦空間</h3>
+      <ul class="checklist">
+        <li class="check-item">
+          <input type="checkbox" id="c-eq-4" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">音控、對講機與音響清點收回：</span>
+            <span class="item-text">講師授課時音控須跟場並備妥備用電池（黑金剛音響須持續充電）；對講機充電後統一收納勿放學員區；每日場復確認 JBL 喇叭與披薩音響已收回室內。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-eq-5" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">107 社辦進出管制與道具檢修：</span>
+            <span class="item-text">練習道具統一集中取用，勿讓學員單獨或擠進 107 拿器材；提醒學員檢查快接環、繩索與噴水，創小隊群後再次確認道具租借需求。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-eq-6" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span></span>
+            <span class="item-title">睡袋曝曬與收納教學：</span>
+            <span class="item-text">曬睡袋時須排人看顧防止被風吹走；錄製睡袋折法教學影片給學員，避免回收時無法裝袋。</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. 活動與隊輔組 -->
+  <section class="dept-section" data-dept="activity">
+    <div class="dept-header">
+      <h2>三、活動與隊輔組（流程節奏、主持與小隊管理）</h2>
+      <span class="dept-tag">現場執行</span>
+    </div>
+
+    <div class="sub-group">
+      <h3>節目設計、主持與場控節奏</h3>
+      <ul class="checklist">
+        <li class="check-item">
+          <input type="checkbox" id="c-act-1" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span></span>
+            <span class="item-title">調整晨間「醒腦遊戲」強度與規則定案：</span>
+            <span class="item-text">避免「細胞分裂」等過於劇烈的運動（學員剛吃完早餐或空腹易不適），若為劇烈遊戲須備糖果防低血糖；遊戲在跑流發現不可行須立即修改並統一規則，避免臨時更改浪費氣球等經費。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-act-2" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">主持培訓與老新搭配：</span>
+            <span class="item-text">有稿活動（開幕等）可由新生主持；需臨場反應（Battle、茶會）採「1 老人帶 1 新生」或由遊戲設計者親自主持。主持下台時勿擋住音控視線，且須提前與總副召對齊流程。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-act-3" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">茶會、Battle 與晚會踩點控管：</span>
+            <span class="item-text">茶會抽籤須等全員到齊再抽、提前安排老人自願開場並講清懲罰規則（一主一副）；Battle 點名問清小隊與本名（頒獎念本名＋綽號），可安排暗樁炒熱開場；晚會小隊團名於營期前蒐集，自由踩點由場控限制次數並可與團舞編排合併。</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sub-group">
+      <h3>隊輔職責與學員秩序</h3>
+      <ul class="checklist">
+        <li class="check-item">
+          <input type="checkbox" id="c-act-4" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span><span class="badge b-warn">安全關鍵</span></span>
+            <span class="item-title">落實「小隊不離身」原則：</span>
+            <span class="item-text">嚴禁發生小隊開火時「2 名隊輔同時離開」或 RPG 放任隊員自行離隊走失；活動開始前 10 分鐘即須集合隊員，中午休息與自由練習時須確認學員動向。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-act-5" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">隊輔訓落實與遊戲規則統一：</span>
+            <span class="item-text">資源爭奪戰等對抗遊戲前，全體隊輔須聽清楚統一規則（避免有的隊 1 打 1、有的隊 2 人連打）；引導學員放好行李勿坐在行李區，並嚴禁工作人員與學員間發生任何不當言語或肢體騷擾。</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. 研修組 -->
+  <section class="dept-section" data-dept="rpg">
+    <div class="dept-header">
+      <h2>四、研修組（RPG 設計、道具製作與 NPC 互動）</h2>
+      <span class="dept-tag">劇情關卡</span>
+    </div>
+
+    <div class="sub-group">
+      <h3>關卡數值、道具測試與分工</h3>
+      <ul class="checklist">
+        <li class="check-item">
+          <input type="checkbox" id="c-rpg-1" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">精簡支線並修復數值／時間漏洞：</span>
+            <span class="item-text">支線控制於 4～5 條內；檢查金幣兌換上限（避免集滿 2 枚後無用）與神秘賣家台詞 Bug；滾龍棍與紙船遊戲須考量新生操作時間，RPG 總時長建議拉長 15～20 分鐘。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-rpg-2" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-114">114</span></span>
+            <span class="item-title">大型道具（如皮納塔）預設意外狀況：</span>
+            <span class="item-text">製作道具前先做模板並降低對學員的潛在危害；針對「皮納塔」等關卡，須預先設定<strong>整顆掉落或僅裂開未爆開時的糖果分配機制</strong>，輪流敲打時提前叫下一位準備以免拖延閉幕，電子道具務必提前充電。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-rpg-3" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-114">114</span></span>
+            <span class="item-title">細分組內工作與規範隊輔／NPC 互動：</span>
+            <span class="item-text">研修工作細分為「平面、道具、治裝」三類，避免化妝與道具集中少數人；<strong>嚴禁隊輔為了破主線直接劇透找誰、或隨意指揮 NPC 跳過步驟</strong>，學員刁難 NPC 時隊輔須主動協助圓場。</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. 總生、形象與攝影組 -->
+  <section class="dept-section" data-dept="logistics">
+    <div class="dept-header">
+      <h2>五、總生、形象與攝影組（後勤、印刷與紀錄）</h2>
+      <span class="dept-tag">後勤支援</span>
+    </div>
+
+    <div class="sub-group">
+      <h3>總生組（餐飲、簽到收費與場地環境）</h3>
+      <ul class="checklist">
+        <li class="check-item">
+          <input type="checkbox" id="c-log-1" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">訂餐份量控管與配送方式確認：</span>
+            <span class="item-text">製作餐點總數表確保學員與工人份量分開（防誤拿工人便當或肉被挑光）；調整茶會點心量以免晚餐吃不下；提前確認大桶飲料／袋裝紅茶搬運人力與推車需求；早餐「吐司夾蛋餅」受好評可沿用。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-log-2" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">簽到台實跑與火具收據收納：</span>
+            <span class="item-text">密籌至少實跑一次簽到台（確保收費與核對名單不混亂）；將火具收據直接放入工人名牌內防止遺失；紀念品製作數量須控管成本單價。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-log-3" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">公共空間區隔與環境衛生：</span>
+            <span class="item-text">明確區分公共區、私人物品區、醫療台與鞋區（維持鞋子整齊）；注意室內冷氣通風、洗手台清潔與垃圾分類，密籌期間切勿餵食流浪狗。</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sub-group">
+      <h3>形象與攝影組（印刷打樣、外賓接待與收尾）</h3>
+      <ul class="checklist">
+        <li class="check-item">
+          <input type="checkbox" id="c-log-4" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">印刷品打樣與數量再三核對：</span>
+            <span class="item-text">晚會獎狀須按「組員人數」印製；廠商印刷（如東閣）與打火機客製須提前溝通並留存打樣確認品質；定型化契約與文宣日期須再三校對避免重印浪費。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-log-5" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span></span>
+            <span class="item-title">攝影師門禁、接送與檔案暫存：</span>
+            <span class="item-text">外聘攝影師若住宿舍須提前申請臨時門禁卡並安排回程接送；盡量不排攝影師兼任滅火員；社團可評估添購暫存硬碟／記憶卡供檔案備份。</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="c-log-6" />
+          <div class="item-content">
+            <span class="badges"><span class="badge b-112">112</span><span class="badge b-113">113</span><span class="badge b-114">114</span></span>
+            <span class="item-title">閉幕拍照、場復與檢討會提醒：</span>
+            <span class="item-text">海報可提前發放方便簽名，<strong>全體合照拍完再拆除場佈品</strong>；每日確實執行最後場復，並提前提醒全體工人留下召開檢討會（彙整回饋表單）。</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+  const STORAGE_KEY = 'yuntech_firedance_camp_checklist_v1';
+  const checkboxes = document.querySelectorAll('.check-item input[type="checkbox"]');
+  const checkedCountEl = document.getElementById('checkedCount');
+  const totalCountEl = document.getElementById('totalCount');
+  const progressFillEl = document.getElementById('progressFill');
+  const resetBtn = document.getElementById('resetBtn');
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.dept-section');
+  const searchInput = document.getElementById('searchInput');
+
+  // 初始化總數與讀取 localStorage
+  totalCountEl.textContent = checkboxes.length;
+  const savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+  function updateProgress() {
+    let checked = 0;
+    checkboxes.forEach(cb => {
+      const parent = cb.closest('.check-item');
+      if (cb.checked) {
+        checked++;
+        parent.classList.add('checked');
+      } else {
+        parent.classList.remove('checked');
+      }
+    });
+    checkedCountEl.textContent = checked;
+    const pct = checkboxes.length ? Math.round((checked / checkboxes.length) * 100) : 0;
+    progressFillEl.style.width = pct + '%';
+  }
+
+  checkboxes.forEach(cb => {
+    if (savedState[cb.id]) {
+      cb.checked = true;
+    }
+    cb.addEventListener('change', () => {
+      savedState[cb.id] = cb.checked;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+      updateProgress();
+    });
+  });
+
+  // 點擊整列皆可勾選
+  document.querySelectorAll('.check-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      if (e.target.tagName !== 'INPUT') {
+        const cb = item.querySelector('input[type="checkbox"]');
+        cb.checked = !cb.checked;
+        cb.dispatchEvent(new Event('change'));
+      }
+    });
+  });
+
+  // 重置勾選
+  resetBtn.addEventListener('click', () => {
+    if (confirm('確定要清除所有已勾選的檢查紀錄嗎？')) {
+      checkboxes.forEach(cb => cb.checked = false);
+      localStorage.removeItem(STORAGE_KEY);
+      updateProgress();
+    }
+  });
+
+  // 組別頁籤篩選
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      sections.forEach(sec => {
+        if (filter === 'all' || sec.dataset.dept === filter) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // 關鍵字即時搜尋
+  searchInput.addEventListener('input', (e) => {
+    const kw = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.check-item').forEach(item => {
+      const text = item.innerText.toLowerCase();
+      item.classList.toggle('hidden-search', kw !== '' && !text.includes(kw));
+    });
+  });
+
+  updateProgress();
+</script>
+</body>
+</html>
